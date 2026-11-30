@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "isPlaceholder": true,
+    "lastUpdated": "PLACEHOLDER - replace when real data is compiled",
+    "note": "SAMPLE DATA. All dollar amounts are made-up placeholders. Real numbers and sources will be added shortly."
+  },
+  "categories": [
+    { "id": "rent", "label": "Rent", "description": "Monthly rent for a typical 1-bedroom apartment." },
+    { "id": "groceries", "label": "Groceries", "description": "Monthly food cost for one person cooking at home." },
+    { "id": "utilities", "label": "Utilities", "description": "Electricity, internet, water, and heating." },
+    { "id": "transportation", "label": "Transportation", "description": "Gas, parking, or bus passes." },
+    { "id": "entertainment", "label": "Entertainment", "description": "Dining out, movies, and activities." },
+    { "id": "education", "label": "Education", "description": "Books, supplies, and school-related costs." }
+  ],
+  "cities": [
+    {
+      "id": "fargo", "name": "Fargo", "state": "ND",
+      "costs": { "rent": 950, "groceries": 350, "utilities": 150, "transportation": 180, "entertainment": 120, "education": 100 }
+    },
+    {
+      "id": "moorhead", "name": "Moorhead", "state": "MN",
+      "costs": { "rent": 900, "groceries": 340, "utilities": 160, "transportation": 175, "entertainment": 110, "education": 100 }
+    },
+    {
+      "id": "west-fargo", "name": "West Fargo", "state": "ND",
+      "costs": { "rent": 1000, "groceries": 345, "utilities": 155, "transportation": 190, "entertainment": 105, "education": 100 }
+    },
+    {
+      "id": "grand-forks", "name": "Grand Forks", "state": "ND",
+      "costs": { "rent": 850, "groceries": 335, "utilities": 145, "transportation": 170, "entertainment": 100, "education": 95 }
+    },
+    {
+      "id": "minneapolis", "name": "Minneapolis", "state": "MN",
+      "costs": { "rent": 1300, "groceries": 400, "utilities": 170, "transportation": 220, "entertainment": 180, "education": 110 }
+    },
+    {
+      "id": "st-paul", "name": "St. Paul", "state": "MN",
+      "costs": { "rent": 1200, "groceries": 390, "utilities": 165, "transportation": 210, "entertainment": 160, "education": 110 }
+    }
+  ],
+  "sources": [
+    {
+      "id": "placeholder-1",
+      "name": "PLACEHOLDER SOURCE 1 (to be replaced)",
+      "url": "",
+      "categories": ["rent", "utilities"],
+      "description": "Real source description will go here once data is compiled."
+    },
+    {
+      "id": "placeholder-2",
+      "name": "PLACEHOLDER SOURCE 2 (to be replaced)",
+      "url": "",
+      "categories": ["groceries", "transportation", "entertainment", "education"],
+      "description": "Real source description will go here once data is compiled."
+    }
+  ]
+}
