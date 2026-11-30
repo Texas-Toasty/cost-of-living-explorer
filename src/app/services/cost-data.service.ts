@@ -1,26 +1,23 @@
 /**
-* cost-data-service.ts
- */
-import { Injectable, computed, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+ * cost-data.service.ts
+*/
+import { Injectable, computed, signal } from '@angular/core';
+import costDataJson from '../data/cost-data.json';
 import { Category, CategoryId, City, CostDataset, DataSource } from '../models/cost-models';
 
 @Injectable({ providedIn: 'root' })
 export class CostDataService {
-  private readonly http = inject(HttpClient);
-
-  /** Raw dataset; null until the JSON file has loaded. */
-  private readonly dataset = signal<CostDataset | null>(null);
-
-  /** Set to a message if the JSON file fails to load. */
-  readonly loadError = signal<string | null>(null);
+  /**
+   * The full dataset. The JSON import is typed loosely by TypeScript, so we
+   * cast it to our own CostDataset type to get proper type-checking elsewhere.
+   */
+  private readonly dataset = signal<CostDataset>(costDataJson as unknown as CostDataset);
 
   // ---- Read-only views of the data for components ----
-  readonly isLoaded = computed(() => this.dataset() !== null);
-  readonly meta = computed(() => this.dataset()?.meta ?? null);
-  readonly categories = computed<Category[]>(() => this.dataset()?.categories ?? []);
-  readonly cities = computed<City[]>(() => this.dataset()?.cities ?? []);
-  readonly sources = computed<DataSource[]>(() => this.dataset()?.sources ?? []);
+  readonly meta = computed(() => this.dataset().meta);
+  readonly categories = computed<Category[]>(() => this.dataset().categories);
+  readonly cities = computed<City[]>(() => this.dataset().cities);
+  readonly sources = computed<DataSource[]>(() => this.dataset().sources);
 
   /** Average cost per category across all cities (used as the "Avg." bars). */
   readonly averageCosts = computed<Record<CategoryId, number>>(() => {
@@ -32,18 +29,6 @@ export class CostDataService {
     }
     return averages;
   });
-
-  constructor() {
-    this.loadData();
-  }
-
-  /** Fetches the JSON file from the public/data folder. */
-  private loadData(): void {
-    this.http.get<CostDataset>('data/cost-data.json').subscribe({
-      next: (data) => this.dataset.set(data),
-      error: () => this.loadError.set('Could not load cost data. Please refresh the page.')
-    });
-  }
 
   /** Finds a city by its id, or undefined if it doesn't exist. */
   getCity(id: string): City | undefined {
