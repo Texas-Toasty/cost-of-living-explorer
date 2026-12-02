@@ -18,6 +18,9 @@ export class SelectionService {
   /** Id of the second city used on the Compare page. */
   readonly compareCityId = signal<string>('moorhead');
 
+    /** Id of the category shown on the Category Explorer page. */
+  readonly exploreCategoryId = signal<CategoryId>('rent');
+
   /** Categories currently included in charts (all selected by default). */
   readonly selectedCategoryIds = signal<CategoryId[]>(
     this.data.categories().map((category) => category.id)
@@ -41,6 +44,15 @@ export class SelectionService {
       this.selectedCategoryIds().includes(category.id)
     )
   );
+
+  /**
+   * The category currently being explored. If the chosen category has been filtered out, 
+   * this will fall back to the first active category instead.
+   */
+  readonly exploreCategory = computed<Category | undefined>(() => {
+    const active = this.activeCategories();
+    return active.find((category) => category.id === this.exploreCategoryId()) ?? active[0];
+  });
 
   // ---- Actions ----
 

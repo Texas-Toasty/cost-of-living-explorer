@@ -1,2 +1,127 @@
-<h2 class="h4">Category Explorer</h2>
-<p class="text-muted">Cost of one category across all cities will go here.</p>
+@if (selection.exploreCategory(); as category) {
+  <!-- Category picker and monthly/yearly toggle -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="btn-group flex-wrap" role="group" aria-label="Choose a category">
+      @for (option of selection.activeCategories(); track option.id) {
+        <button
+          type="button"
+          class="btn"
+          [class.btn-primary]="!showAll() && option.id === category.id"
+          [class.btn-outline-primary]="showAll() || option.id !== category.id"
+          (click)="chooseCategory(option.id)"
+        >
+          {{ option.label }}
+        </button>
+      }
+      <button
+        type="button"
+        class="btn"
+        [class.btn-primary]="showAll()"
+        [class.btn-outline-primary]="!showAll()"
+        (click)="toggleShowAll()"
+      >
+        All
+      </button>
+    </div>
+
+    <div class="btn-group" role="group" aria-label="Choose time period">
+      <button
+        type="button"
+        class="btn btn-sm"
+        [class.btn-dark]="period() === 'monthly'"
+        [class.btn-outline-dark]="period() !== 'monthly'"
+        (click)="setPeriod('monthly')"
+      >
+        Monthly
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm"
+        [class.btn-dark]="period() === 'yearly'"
+        [class.btn-outline-dark]="period() !== 'yearly'"
+        (click)="setPeriod('yearly')"
+      >
+        Yearly
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Chart -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title">{{ viewLabel() }} Across Cities</h2>
+          <p class="text-muted small mb-3">{{ viewDescription() }}</p>
+          <div class="chart-container">
+            <canvas
+              baseChart
+              [data]="chartData()"
+              [options]="chartOptions()"
+              [type]="'bar'"
+            ></canvas>
+          </div>
+          <p class="small text-muted mt-2 mb-0">
+            <span class="legend-dot legend-selected"></span>
+            {{ selection.selectedCity()?.name }} (change on <a routerLink="/overview">Overview</a>)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary cards and sources -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h2 class="h5 card-title">Quick Facts</h2>
+          <ul class="list-unstyled mb-0">
+            @if (cheapest(); as best) {
+              <li class="mb-2">
+                <span class="text-muted">Cheapest: </span>
+                <strong>{{ best.city.name }}</strong>
+                ({{ best.amount | currency: 'USD' : 'symbol' : '1.0-0' }})
+              </li>
+            }
+            @if (priciest(); as worst) {
+              <li class="mb-2">
+                <span class="text-muted">Most expensive: </span>
+                <strong>{{ worst.city.name }}</strong>
+                ({{ worst.amount | currency: 'USD' : 'symbol' : '1.0-0' }})
+              </li>
+            }
+            <li class="mb-2">
+              <span class="text-muted">Average: </span>
+              <strong>{{ average() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+            </li>
+            @if (selectedRank(); as rank) {
+              <li>
+                <span class="text-muted">{{ selection.selectedCity()?.name }} ranks </span>
+                <strong>#{{ rank }}</strong> most expensive of {{ rankedCities().length }}
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title">Source</h2>
+          @for (source of categorySources(); track source.id) {
+            <p class="mb-2">
+              <strong>{{ source.name }}</strong><br />
+              <span class="small text-muted">{{ source.description }}</span>
+            </p>
+          } @empty {
+            <p class="small text-muted">No source listed for this category yet.</p>
+          }
+          <a routerLink="/sources" class="small">See all data sources</a>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <!-- Shown when the user has unchecked every category -->
+  <div class="alert alert-info">
+    No categories are selected. <a routerLink="/filters">Choose some on the Filters page.</a>
+  </div>
+}

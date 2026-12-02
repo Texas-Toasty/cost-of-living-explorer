@@ -1,0 +1,18 @@
+/* Fixed height wrapper so the chart sizes itself correctly */
+.chart-container {
+  position: relative;
+  height: 360px;
+}
+
+/* Small colored square used in the "selected city" note under the chart */
+.legend-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+}
+
+.legend-selected {
+  background-color: #0d6efd;
+}
