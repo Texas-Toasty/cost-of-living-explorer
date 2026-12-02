@@ -1,2 +1,103 @@
-<h2 class="h4">Overview</h2>
-<p class="text-muted">Monthly cost breakdown for the selected city will go here.</p>
+<div class="row g-4">
+  <!-- Left panel: city picker, totals, and navigation buttons -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 card-title">Select Location</h2>
+
+        <label for="city-select" class="form-label visually-hidden">City</label>
+        <select
+          id="city-select"
+          class="form-select mb-4"
+          (change)="onCityChange($event)"
+        >
+          @for (city of data.cities(); track city.id) {
+            <option [value]="city.id" [selected]="city.id === selection.selectedCityId()">
+              {{ city.name }}, {{ city.state }}
+            </option>
+          }
+        </select>
+
+        @if (selection.selectedCity(); as city) {
+          <p class="text-muted mb-1">Estimated monthly cost in {{ city.name }}</p>
+          <p class="display-5 fw-bold mb-1">
+            {{ cityTotal() | currency: 'USD' : 'symbol' : '1.0-0' }}
+          </p>
+
+          <!-- How this city compares to the average -->
+          @if (difference() > 0) {
+            <p class="text-danger">
+              {{ absDifference() | currency: 'USD' : 'symbol' : '1.0-0' }} above the average
+            </p>
+          } @else if (difference() < 0) {
+            <p class="text-success">
+              {{ absDifference() | currency: 'USD' : 'symbol' : '1.0-0' }} below the average
+            </p>
+          } @else {
+            <p class="text-muted">Same as the average</p>
+          }
+        }
+
+        <p class="small text-muted">
+          Showing {{ selection.activeCategories().length }} of
+          {{ data.categories().length }} categories.
+          <a routerLink="/filters">Change filters</a>
+        </p>
+
+        <div class="d-grid gap-2">
+          <a class="btn btn-primary" routerLink="/categories">Explore</a>
+          <a class="btn btn-outline-primary" routerLink="/compare">Compare</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel: chart and breakdown table -->
+  <div class="col-lg-8">
+    @if (selection.activeCategories().length === 0) {
+      <!-- Shown when the user has unchecked every category -->
+      <div class="alert alert-info">
+        No categories are selected. <a routerLink="/filters">Choose some on the Filters page.</a>
+      </div>
+    } @else {
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h2 class="h5 card-title">Monthly Costs by Category</h2>
+          <div class="chart-container">
+            <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="'bar'"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title">Breakdown</h2>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th class="text-end">{{ selection.selectedCity()?.name }}</th>
+                  <th class="text-end">Average</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (category of selection.activeCategories(); track category.id) {
+                  <tr>
+                    <td>{{ category.label }}</td>
+                    <td class="text-end">
+                      {{ selection.selectedCity()?.costs?.[category.id] | currency: 'USD' : 'symbol' : '1.0-0' }}
+                    </td>
+                    <td class="text-end text-muted">
+                      {{ data.averageCosts()[category.id] | currency: 'USD' : 'symbol' : '1.0-0' }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
