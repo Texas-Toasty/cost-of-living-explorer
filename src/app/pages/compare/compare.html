@@ -1,2 +1,148 @@
-<h2 class="h4">Compare Cities</h2>
-<p class="text-muted">Side-by-side comparison of two cities will go here.</p>
+<!-- City pickers with a swap button -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-5">
+        <label for="city-a" class="form-label fw-semibold">City A</label>
+        <select id="city-a" class="form-select" (change)="onCityAChange($event)">
+          @for (city of data.cities(); track city.id) {
+            <option [value]="city.id" [selected]="city.id === selection.selectedCityId()">
+              {{ city.name }}, {{ city.state }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="col-md-2 d-grid">
+        <button type="button" class="btn btn-outline-secondary" (click)="swapCities()">
+          ⇄ Swap
+        </button>
+      </div>
+
+      <div class="col-md-5">
+        <label for="city-b" class="form-label fw-semibold">City B</label>
+        <select id="city-b" class="form-select" (change)="onCityBChange($event)">
+          @for (city of data.cities(); track city.id) {
+            <option [value]="city.id" [selected]="city.id === selection.compareCityId()">
+              {{ city.name }}, {{ city.state }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (selection.activeCategories().length === 0) {
+  <!-- Every category has been unchecked in the Filters menu -->
+  <div class="alert alert-info">
+    No categories are selected. Use the Filters menu in the top bar to choose some.
+  </div>
+} @else if (sameCity()) {
+  <!-- Both dropdowns show the same city -->
+  <div class="alert alert-info">Choose two different cities to see how they differ.</div>
+} @else {
+  <div class="row g-4 mb-4">
+    <!-- Overall verdict -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 text-muted text-uppercase">Overall</h2>
+          @if (cheaperCity(); as cheaper) {
+            <p class="h3 mb-2"><strong>{{ cheaper.name }}</strong> is cheaper</p>
+            <p class="mb-2">
+              By {{ abs(totalDifference()) | currency: 'USD' : 'symbol' : '1.0-0' }} per month
+              ({{ savingsPercent() }}% less), or about
+              {{ abs(totalDifference() * 12) | currency: 'USD' : 'symbol' : '1.0-0' }} per year.
+            </p>
+          } @else {
+            <p class="h3 mb-2">Both cities cost the same</p>
+          }
+          <p class="small text-muted mb-0">
+            {{ selection.selectedCity()?.name }}:
+            {{ totalA() | currency: 'USD' : 'symbol' : '1.0-0' }}/month &middot;
+            {{ selection.compareCity()?.name }}:
+            {{ totalB() | currency: 'USD' : 'symbol' : '1.0-0' }}/month. Totals include
+            {{ selection.activeCategories().length }} of {{ data.categories().length }}
+            categories (change in the Filters menu).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Biggest gap callout -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h6 text-muted text-uppercase">Biggest gap</h2>
+          @if (biggestGap(); as gap) {
+            @if (gap.difference !== 0) {
+              <p class="h3 mb-2">{{ gap.category.label }}</p>
+              <p class="mb-0">
+                {{ selection.compareCity()?.name }} is
+                <strong [class]="differenceClass(gap.difference)">
+                  {{ abs(gap.difference) | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  {{ gap.difference > 0 ? 'more expensive' : 'cheaper' }}
+                </strong>
+                than {{ selection.selectedCity()?.name }} per month.
+              </p>
+            } @else {
+              <p class="mb-0">No category differs between these cities.</p>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grouped bar chart -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="h5 card-title">Monthly Costs by Category</h2>
+      <div class="chart-container">
+        <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="'bar'"></canvas>
+      </div>
+        <p class="small text-muted mt-2 mb-0">
+        In the table below,
+        <span class="text-danger fw-semibold">red</span> means
+        {{ selection.compareCity()?.name }} costs more and
+        <span class="text-success fw-semibold">green</span> means it costs less.
+      </p>
+    </div>
+  </div>
+
+  <!-- Difference table -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 card-title">Category Details</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th class="text-end">{{ selection.selectedCity()?.name }}</th>
+              <th class="text-end">{{ selection.compareCity()?.name }}</th>
+              <th class="text-end">Difference</th>
+              <th class="text-end">Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of differences(); track row.category.id) {
+              <tr>
+                <td>{{ row.category.label }}</td>
+                <td class="text-end">{{ row.costA | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td class="text-end">{{ row.costB | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td class="text-end fw-semibold" [class]="differenceClass(row.difference)">
+                  {{ formatDifference(row.difference) }}
+                </td>
+                <td class="text-end" [class]="differenceClass(row.difference)">
+                  {{ row.percent > 0 ? '+' : '' }}{{ row.percent }}%
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+}

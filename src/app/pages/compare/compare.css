@@ -1,0 +1,5 @@
+/* Fixed-height wrapper so the chart sizes itself properly */
+.chart-container {
+  position: relative;
+  height: 380px;
+}
