@@ -1,0 +1,4 @@
+/* Thin divider between sources (none above the first one) */
+.source-item + .source-item {
+  border-top: 1px solid var(--bs-border-color);
+}

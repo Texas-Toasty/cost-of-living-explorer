@@ -1,2 +1,88 @@
-<h2 class="h4">Data Sources</h2>
-<p class="text-muted">How the data was collected and where it came from will go here.</p>
+<h2 class="h4 mb-4">Data Sources</h2>
+
+<div class="row g-4">
+  <!-- Left column: how the data was collected and its current status -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h3 class="h5 card-title">How We Collect Data</h3>
+
+        <!-- PLACEHOLDER TEXT: replace with the real methodology once data is compiled -->
+        <p>
+          Each city's figures are estimates of what a single student would spend in one
+          month. Amounts are gathered from public sources, listed on this page, and
+          converted to a monthly dollar value per category.
+        </p>
+        <p class="mb-0 text-muted small">
+          Placeholder description. The final version will explain how each figure was
+          chosen, such as which apartment type was used for rent and which year the
+          data is from.
+        </p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h5 card-title">Data Status</h3>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2">
+            <span class="text-muted">Status: </span>
+            @if (data.meta().isPlaceholder) {
+              <span class="badge text-bg-warning">Sample data</span>
+            } @else {
+              <span class="badge text-bg-success">Verified data</span>
+            }
+          </li>
+          <li class="mb-2">
+            <span class="text-muted">Last updated:</span> {{ data.meta().lastUpdated }}
+          </li>
+          <li class="mb-2">
+            <span class="text-muted">Cities covered:</span> {{ data.cities().length }}
+          </li>
+          <li>
+            <span class="text-muted">Categories covered:</span> {{ data.categories().length }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column: the list of sources -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h5 card-title">Sources</h3>
+
+        @for (source of data.sources(); track source.id) {
+          <div class="source-item py-3">
+            <h4 class="h6 mb-1">{{ source.name }}</h4>
+            <p class="small text-muted mb-2">{{ source.description }}</p>
+
+            <!-- Which categories this source informed -->
+            <div class="mb-2">
+              @for (categoryId of source.categories; track categoryId) {
+                <span class="badge text-bg-secondary me-1">{{ categoryLabel(categoryId) }}</span>
+              }
+            </div>
+
+            <!-- Link is only shown once a real URL has been added to the JSON -->
+            @if (source.url) {
+              <a
+                class="small"
+                [href]="source.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit source
+              </a>
+            } @else {
+              <span class="small text-muted">No link yet</span>
+            }
+          </div>
+        } @empty {
+          <p class="text-muted mb-0">No sources have been added yet.</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>
