@@ -1,4 +1,4 @@
-<!-- Top nav bar -->
+<!-- Top navigation bar -->
 <nav class="navbar navbar-expand flex-wrap navbar-dark bg-dark px-3">
   <a class="navbar-brand fw-semibold" routerLink="/overview">
     Student Cost of Living Explorer
@@ -13,16 +13,19 @@
       </li>
     }
   </ul>
+
+  <!-- Category filters, available from every page -->
+  <app-filter-panel />
 </nav>
 
-<!-- Warning shown while the data is still placeholder data -->
+<!-- Warning shown while the data is still sample/placeholder data -->
 @if (costData.meta().isPlaceholder) {
   <div class="alert alert-warning rounded-0 mb-0 text-center py-2" role="alert">
     <strong>Sample data:</strong> {{ costData.meta().note }}
   </div>
 }
 
-<!-- Current page is displayed here -->
+<!-- The current page is displayed here -->
 <main class="container py-4">
   <router-outlet />
 </main>

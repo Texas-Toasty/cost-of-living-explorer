@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { FilterPanel } from './components/filter-panel/filter-panel';
 import { inject } from '@angular/core';
 import { CostDataService } from './services/cost-data.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, FilterPanel],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -18,7 +19,6 @@ export class App {
     { path: '/overview', label: 'Overview' },
     { path: '/categories', label: 'Categories' },
     { path: '/compare', label: 'Compare' },
-    { path: '/filters', label: 'Filters' },
     { path: '/sources', label: 'Data Sources' }
   ];
 }

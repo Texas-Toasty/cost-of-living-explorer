@@ -21,11 +21,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/compare/compare').then((m) => m.Compare)
   },
   {
-    path: 'filters',
-    title: 'Filters',
-    loadComponent: () => import('./pages/filters/filters').then((m) => m.Filters)
-  },
-  {
     path: 'sources',
     title: 'Data Sources',
     loadComponent: () =>

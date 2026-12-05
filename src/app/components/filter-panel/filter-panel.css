@@ -1,0 +1,10 @@
+/* Panel floats below the button, right-aligned so it stays on screen */
+.filter-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  margin-top: 0.5rem;
+  z-index: 1050; /* above page content */
+  color: var(--bs-body-color); /* navbar is dark; keep the panel text readable */
+}

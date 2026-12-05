@@ -40,8 +40,7 @@
 
         <p class="small text-muted">
           Showing {{ selection.activeCategories().length }} of
-          {{ data.categories().length }} categories.
-          <a routerLink="/filters">Change filters</a>
+          {{ data.categories().length }} categories. Change this in the Filters menu above.
         </p>
 
         <div class="d-grid gap-2">
@@ -55,9 +54,9 @@
   <!-- Right panel: chart and breakdown table -->
   <div class="col-lg-8">
     @if (selection.activeCategories().length === 0) {
-      <!-- Shown when the user has unchecked every category -->
-      <div class="alert alert-info">
-        No categories are selected. <a routerLink="/filters">Choose some on the Filters page.</a>
+      <!-- Appears when the user has unchecked every category -->
+        <div class="alert alert-info">
+        No categories are selected. Use the Filters menu in the top bar to choose some.
       </div>
     } @else {
       <div class="card shadow-sm mb-4">

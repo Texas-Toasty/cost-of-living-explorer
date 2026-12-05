@@ -1,0 +1,49 @@
+<div class="position-relative">
+  <!-- Button in the navbar; the badge shows how many categories are active -->
+  <button
+    type="button"
+    class="btn btn-outline-light btn-sm ms-3"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggleOpen()"
+  >
+    Filters
+    <span class="badge text-bg-light ms-1">
+      {{ selection.selectedCategoryIds().length }} of {{ data.categories().length }}
+    </span>
+  </button>
+
+  <!-- Dropdown panel with one checkbox per category -->
+  @if (isOpen()) {
+    <div class="card shadow filter-dropdown" role="dialog" aria-label="Category filters">
+      <div class="card-body">
+        <h2 class="h6 card-title">Show categories</h2>
+        <p class="small text-muted">Charts on every page update as you check or uncheck.</p>
+
+        @for (category of data.categories(); track category.id) {
+          <div class="form-check mb-2">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              [id]="'filter-' + category.id"
+              [checked]="isSelected(category.id)"
+              (change)="selection.toggleCategory(category.id)"
+            />
+            <label class="form-check-label" [attr.for]="'filter-' + category.id">
+              {{ category.label }}
+              <span class="d-block small text-muted">{{ category.description }}</span>
+            </label>
+          </div>
+        }
+
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary w-100 mt-2"
+          [disabled]="allSelected()"
+          (click)="selection.resetFilters()"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  }
+</div>
