@@ -48,14 +48,14 @@ export class Overview {
         {
           label: city ? `${city.name}, ${city.state}` : 'Selected city',
           data: categories.map((category) => city?.costs[category.id] ?? 0),
-          backgroundColor: '#0d6efd'
+          backgroundColor: '#0d6efd',
         },
         {
           label: 'Average of all cities',
           data: categories.map((category) => averages[category.id]),
-          backgroundColor: '#adb5bd'
-        }
-      ]
+          backgroundColor: '#adb5bd',
+        },
+      ],
     };
   });
 
@@ -67,17 +67,17 @@ export class Overview {
       legend: { position: 'bottom' },
       tooltip: {
         callbacks: {
-          label: (context) => `${context.dataset.label}: $${context.parsed.y}`
-        }
-      }
+          label: (context) => `${context.dataset.label}: $${context.parsed.y}`,
+        },
+      },
     },
     scales: {
       y: {
         beginAtZero: true,
         title: { display: true, text: 'Dollars per month' },
-        ticks: { callback: (value) => `$${value}` }
-      }
-    }
+        ticks: { callback: (value) => `$${value}` },
+      },
+    },
   };
 
   /** For when the user picks a city from the dropdown. */

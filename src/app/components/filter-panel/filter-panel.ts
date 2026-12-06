@@ -13,7 +13,7 @@ import { SelectionService } from '../../services/selection.service';
   selector: 'app-filter-panel',
   imports: [],
   templateUrl: './filter-panel.html',
-  styleUrl: './filter-panel.css'
+  styleUrl: './filter-panel.css',
 })
 export class FilterPanel {
   protected readonly data = inject(CostDataService);
@@ -25,7 +25,7 @@ export class FilterPanel {
 
   /** True when every category is checked (the Reset button is disabled then). */
   protected readonly allSelected = computed(
-    () => this.selection.selectedCategoryIds().length === this.data.categories().length
+    () => this.selection.selectedCategoryIds().length === this.data.categories().length,
   );
 
   /** Opens the panel if it is closed, closes it if it is open. */

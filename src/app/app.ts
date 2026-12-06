@@ -19,6 +19,6 @@ export class App {
     { path: '/overview', label: 'Overview' },
     { path: '/categories', label: 'Categories' },
     { path: '/compare', label: 'Compare' },
-    { path: '/sources', label: 'Data Sources' }
+    { path: '/sources', label: 'Data Sources' },
   ];
 }

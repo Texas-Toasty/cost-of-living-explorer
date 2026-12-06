@@ -20,14 +20,14 @@ interface CategoryDifference {
   costA: number;
   costB: number;
   difference: number; // costB - costA (positive means City B is more expensive)
-  percent: number;    // difference as a rounded percent of City A's cost
+  percent: number; // difference as a rounded percent of City A's cost
 }
 
 @Component({
   selector: 'app-compare',
   imports: [BaseChartDirective, CurrencyPipe],
   templateUrl: './compare.html',
-  styleUrl: './compare.css'
+  styleUrl: './compare.css',
 })
 export class Compare {
   protected readonly data = inject(CostDataService);
@@ -38,7 +38,7 @@ export class Compare {
 
   /** True when both dropdowns have the same city (nothing to compare). */
   protected readonly sameCity = computed(
-    () => this.selection.selectedCityId() === this.selection.compareCityId()
+    () => this.selection.selectedCityId() === this.selection.compareCityId(),
   );
 
   /** Per-category differences, same order as the categories in the data */
@@ -49,30 +49,28 @@ export class Compare {
       return [];
     }
 
-    return this.selection
-      .activeCategories()
-      .map((category) => {
-        const costA = cityA.costs[category.id];
-        const costB = cityB.costs[category.id];
-        const difference = costB - costA;
-        return {
-          category,
-          costA,
-          costB,
-          difference,
-          percent: costA ? Math.round((difference / costA) * 100) : 0
-        };
-      });
+    return this.selection.activeCategories().map((category) => {
+      const costA = cityA.costs[category.id];
+      const costB = cityB.costs[category.id];
+      const difference = costB - costA;
+      return {
+        category,
+        costA,
+        costB,
+        difference,
+        percent: costA ? Math.round((difference / costA) * 100) : 0,
+      };
+    });
   });
 
   /** Monthly total for City A across the active categories. */
   protected readonly totalA = computed(() =>
-    this.differences().reduce((sum, row) => sum + row.costA, 0)
+    this.differences().reduce((sum, row) => sum + row.costA, 0),
   );
 
   /** Monthly total for City B across the active categories. */
   protected readonly totalB = computed(() =>
-    this.differences().reduce((sum, row) => sum + row.costB, 0)
+    this.differences().reduce((sum, row) => sum + row.costB, 0),
   );
 
   /** Total difference (City B minus City A). */
@@ -98,8 +96,8 @@ export class Compare {
     this.differences().reduce<CategoryDifference | undefined>(
       (biggest, row) =>
         !biggest || Math.abs(row.difference) > Math.abs(biggest.difference) ? row : biggest,
-      undefined
-    )
+      undefined,
+    ),
   );
 
   /** Data for the grouped bar chart: City A and City B side by side per category. */
@@ -114,14 +112,14 @@ export class Compare {
         {
           label: cityA ? `${cityA.name}, ${cityA.state}` : 'City A',
           data: rows.map((row) => row.costA),
-          backgroundColor: '#0d6efd'
+          backgroundColor: '#0d6efd',
         },
         {
           label: cityB ? `${cityB.name}, ${cityB.state}` : 'City B',
           data: rows.map((row) => row.costB),
-          backgroundColor: '#fd7e14'
-        }
-      ]
+          backgroundColor: '#fd7e14',
+        },
+      ],
     };
   });
 
@@ -133,17 +131,17 @@ export class Compare {
       legend: { position: 'bottom' },
       tooltip: {
         callbacks: {
-          label: (context) => `${context.dataset.label}: $${context.parsed.y}`
-        }
-      }
+          label: (context) => `${context.dataset.label}: $${context.parsed.y}`,
+        },
+      },
     },
     scales: {
       y: {
         beginAtZero: true,
         title: { display: true, text: 'Dollars per month' },
-        ticks: { callback: (value) => `$${value}` }
-      }
-    }
+        ticks: { callback: (value) => `$${value}` },
+      },
+    },
   };
 
   /** Formats a dollar difference with a sign, e.g. "+$50", "-$30", "$0". */

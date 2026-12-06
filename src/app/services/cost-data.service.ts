@@ -1,6 +1,6 @@
 /**
  * cost-data.service.ts
-*/
+ */
 import { Injectable, computed, signal } from '@angular/core';
 import costDataJson from '../data/cost-data.json';
 import { Category, CategoryId, City, CostDataset, DataSource } from '../models/cost-models';

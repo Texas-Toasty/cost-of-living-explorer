@@ -10,5 +10,5 @@ export const appConfig: ApplicationConfig = {
     // Registers Chart.js chart types for ng2-charts.
     // Setup based on the ng2-charts documentation: https://valor-software.com/ng2-charts/
     provideCharts(withDefaultRegisterables()),
-  ]
+  ],
 };

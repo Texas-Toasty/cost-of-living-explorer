@@ -6,11 +6,7 @@
         <h2 class="h5 card-title">Select Location</h2>
 
         <label for="city-select" class="form-label visually-hidden">City</label>
-        <select
-          id="city-select"
-          class="form-select mb-4"
-          (change)="onCityChange($event)"
-        >
+        <select id="city-select" class="form-select mb-4" (change)="onCityChange($event)">
           @for (city of data.cities(); track city.id) {
             <option [value]="city.id" [selected]="city.id === selection.selectedCityId()">
               {{ city.name }}, {{ city.state }}
@@ -55,7 +51,7 @@
   <div class="col-lg-8">
     @if (selection.activeCategories().length === 0) {
       <!-- Appears when the user has unchecked every category -->
-        <div class="alert alert-info">
+      <div class="alert alert-info">
         No categories are selected. Use the Filters menu in the top bar to choose some.
       </div>
     } @else {
@@ -63,9 +59,14 @@
         <div class="card-body">
           <h2 class="h5 card-title">Monthly Costs by Category</h2>
           <div class="chart-container">
-            <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="'bar'"
-                role="img"
-                aria-label="Bar chart comparing monthly costs in the selected city with the average of all cities"></canvas>
+            <canvas
+              baseChart
+              [data]="chartData()"
+              [options]="chartOptions"
+              [type]="'bar'"
+              role="img"
+              aria-label="Bar chart comparing monthly costs in the selected city with the average of all cities"
+            ></canvas>
           </div>
         </div>
       </div>
@@ -87,7 +88,10 @@
                   <tr>
                     <td>{{ category.label }}</td>
                     <td class="text-end">
-                      {{ selection.selectedCity()?.costs?.[category.id] | currency: 'USD' : 'symbol' : '1.0-0' }}
+                      {{
+                        selection.selectedCity()?.costs?.[category.id]
+                          | currency: 'USD' : 'symbol' : '1.0-0'
+                      }}
                     </td>
                     <td class="text-end text-muted">
                       {{ data.averageCosts()[category.id] | currency: 'USD' : 'symbol' : '1.0-0' }}

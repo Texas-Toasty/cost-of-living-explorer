@@ -7,26 +7,25 @@ export const routes: Routes = [
   {
     path: 'overview',
     title: 'Overview',
-    loadComponent: () => import('./pages/overview/overview').then((m) => m.Overview)
+    loadComponent: () => import('./pages/overview/overview').then((m) => m.Overview),
   },
   {
     path: 'categories',
     title: 'Category Explorer',
     loadComponent: () =>
-      import('./pages/category-explorer/category-explorer').then((m) => m.CategoryExplorer)
+      import('./pages/category-explorer/category-explorer').then((m) => m.CategoryExplorer),
   },
   {
     path: 'compare',
     title: 'Compare Cities',
-    loadComponent: () => import('./pages/compare/compare').then((m) => m.Compare)
+    loadComponent: () => import('./pages/compare/compare').then((m) => m.Compare),
   },
   {
     path: 'sources',
     title: 'Data Sources',
-    loadComponent: () =>
-      import('./pages/data-sources/data-sources').then((m) => m.DataSources)
+    loadComponent: () => import('./pages/data-sources/data-sources').then((m) => m.DataSources),
   },
 
   // Any unknown URL falls back to the Overview page
-  { path: '**', redirectTo: 'overview' }
+  { path: '**', redirectTo: 'overview' },
 ];

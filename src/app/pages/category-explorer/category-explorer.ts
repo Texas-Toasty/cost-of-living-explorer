@@ -26,7 +26,7 @@ export class CategoryExplorer {
   /** Whether amounts are shown per month or per year. */
   protected readonly period = signal<'monthly' | 'yearly'>('monthly');
 
-    /** True when the "All" button is selected (combines all active categories). */
+  /** True when the "All" button is selected (combines all active categories). */
   protected readonly showAll = signal(false);
 
   /** Multiplies the monthly figures when the yearly view is on. */
@@ -47,16 +47,16 @@ export class CategoryExplorer {
       .sort((a, b) => a.amount - b.amount);
   });
 
-    /** Name shown in the chart title and tooltip. */
+  /** Name shown in the chart title and tooltip. */
   protected readonly viewLabel = computed(() =>
-    this.showAll() ? 'All Categories' : (this.selection.exploreCategory()?.label ?? '')
+    this.showAll() ? 'All Categories' : (this.selection.exploreCategory()?.label ?? ''),
   );
 
   /** Short explanation shown under the chart title. */
   protected readonly viewDescription = computed(() =>
     this.showAll()
       ? 'Combined monthly cost of all selected categories.'
-      : (this.selection.exploreCategory()?.description ?? '')
+      : (this.selection.exploreCategory()?.description ?? ''),
   );
 
   /** Cheapest city for this category. */
@@ -82,7 +82,7 @@ export class CategoryExplorer {
   /** Data sources that informed the explored category. */
   protected readonly categorySources = computed(() => {
     const category = this.selection.exploreCategory();
-    if (this.showAll()){
+    if (this.showAll()) {
       return this.data.sources();
     }
     return category
@@ -94,7 +94,7 @@ export class CategoryExplorer {
   protected readonly chartData = computed<ChartData<'bar'>>(() => {
     const ranked = this.rankedCities();
     const selectedId = this.selection.selectedCityId();
-    
+
     return {
       labels: ranked.map((entry) => entry.city.name),
       datasets: [

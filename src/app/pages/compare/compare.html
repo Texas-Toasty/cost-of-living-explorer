@@ -49,10 +49,13 @@
         <div class="card-body">
           <h2 class="h6 text-muted text-uppercase">Overall</h2>
           @if (cheaperCity(); as cheaper) {
-            <p class="h3 mb-2"><strong>{{ cheaper.name }}</strong> is cheaper</p>
+            <p class="h3 mb-2">
+              <strong>{{ cheaper.name }}</strong> is cheaper
+            </p>
             <p class="mb-2">
-              By {{ abs(totalDifference()) | currency: 'USD' : 'symbol' : '1.0-0' }} per month
-              ({{ savingsPercent() }}% less), or about
+              By {{ abs(totalDifference()) | currency: 'USD' : 'symbol' : '1.0-0' }} per month ({{
+                savingsPercent()
+              }}% less), or about
               {{ abs(totalDifference() * 12) | currency: 'USD' : 'symbol' : '1.0-0' }} per year.
             </p>
           } @else {
@@ -100,11 +103,16 @@
     <div class="card-body">
       <h2 class="h5 card-title">Monthly Costs by Category</h2>
       <div class="chart-container">
-        <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="'bar'"
-            role="img"
-            aria-label="Grouped bar chart comparing monthly costs in the two selected cities"></canvas>
+        <canvas
+          baseChart
+          [data]="chartData()"
+          [options]="chartOptions"
+          [type]="'bar'"
+          role="img"
+          aria-label="Grouped bar chart comparing monthly costs in the two selected cities"
+        ></canvas>
       </div>
-        <p class="small text-muted mt-2 mb-0">
+      <p class="small text-muted mt-2 mb-0">
         In the table below,
         <span class="text-danger fw-semibold">red</span> means
         {{ selection.compareCity()?.name }} costs more and
