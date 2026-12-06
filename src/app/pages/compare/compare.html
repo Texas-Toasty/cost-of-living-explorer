@@ -100,7 +100,9 @@
     <div class="card-body">
       <h2 class="h5 card-title">Monthly Costs by Category</h2>
       <div class="chart-container">
-        <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="'bar'"></canvas>
+        <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="'bar'"
+            role="img"
+            aria-label="Grouped bar chart comparing monthly costs in the two selected cities"></canvas>
       </div>
         <p class="small text-muted mt-2 mb-0">
         In the table below,

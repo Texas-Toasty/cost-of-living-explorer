@@ -59,6 +59,8 @@
               [data]="chartData()"
               [options]="chartOptions()"
               [type]="'bar'"
+              role="img"
+              aria-label="Bar chart showing {{ viewLabel() }} across different cities"
             ></canvas>
           </div>
           <p class="small text-muted mt-2 mb-0">

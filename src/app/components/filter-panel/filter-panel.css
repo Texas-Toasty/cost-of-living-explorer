@@ -8,3 +8,13 @@
   z-index: 1050; /* above page content */
   color: var(--bs-body-color); /* navbar is dark; keep the panel text readable */
 }
+
+/* On narrow screens, stretch the panel across the viewport so it never clips out of view */
+@media (max-width: 576px) {
+  .filter-dropdown {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+}
