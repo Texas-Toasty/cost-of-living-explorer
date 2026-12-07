@@ -48,12 +48,18 @@ export class Overview {
         {
           label: city ? `${city.name}, ${city.state}` : 'Selected city',
           data: categories.map((category) => city?.costs[category.id] ?? 0),
-          backgroundColor: '#0d6efd',
+          backgroundColor: '#405747',
+          borderColor: '#405747',
+          borderRadius: 6,
+          borderSkipped: false,
         },
         {
           label: 'Average of all cities',
           data: categories.map((category) => averages[category.id]),
-          backgroundColor: '#adb5bd',
+          backgroundColor: '#d3ae83',
+          borderColor: '#d3ae83',
+          borderRadius: 6,
+          borderSkipped: false,
         },
       ],
     };
@@ -64,18 +70,22 @@ export class Overview {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'bottom' },
+      legend: { position: 'bottom', labels: { color: '#687367', usePointStyle: true, padding: 20, font: { family: 'DM Sans', size: 12 } } },
+      
       tooltip: {
+        backgroundColor: '#304638', titleColor: '#fffdf8', bodyColor: '#fffdf8', padding: 12, cornerRadius: 8,
         callbacks: {
           label: (context) => `${context.dataset.label}: $${context.parsed.y}`,
         },
       },
     },
     scales: {
+      x: { grid: { display: false }, ticks: { color: '#687367' } },
       y: {
         beginAtZero: true,
-        title: { display: true, text: 'Dollars per month' },
-        ticks: { callback: (value) => `$${value}` },
+        title: { display: true, text: 'Dollars per month', color: '#687367' },
+        grid: { color: '#e8e2d7' },
+        ticks: { color: '#7b8077', callback: (value) => `$${value}` },
       },
     },
   };

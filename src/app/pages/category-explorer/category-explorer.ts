@@ -102,8 +102,10 @@ export class CategoryExplorer {
           label: this.viewLabel(),
           data: ranked.map((entry) => entry.amount),
           backgroundColor: ranked.map((entry) =>
-            entry.city.id === selectedId ? '#0d6efd' : '#adb5bd',
+            entry.city.id === selectedId ? '#405747' : '#d3ae83',
           ),
+          borderRadius: 6,
+          borderSkipped: false,
         },
       ],
     };
@@ -117,19 +119,22 @@ export class CategoryExplorer {
     plugins: {
       legend: { display: false },
       tooltip: {
+        backgroundColor: '#304638', titleColor: '#fffdf8', bodyColor: '#fffdf8', padding: 12, cornerRadius: 8,
         callbacks: {
           label: (context) => `$${context.parsed.x}`,
         },
       },
     },
     scales: {
+      y: { grid: { display: false }, ticks: { color: '#687367' } },
       x: {
         beginAtZero: true,
         title: {
-          display: true,
+          display: true, color: '#687367',
           text: this.period() === 'yearly' ? 'Dollars per year' : 'Dollars per month',
         },
-        ticks: { callback: (value) => `$${value}` },
+        grid: { color: '#e8e2d7' },
+        ticks: { color: '#7b8077', callback: (value) => `$${value}` },
       },
     },
   }));

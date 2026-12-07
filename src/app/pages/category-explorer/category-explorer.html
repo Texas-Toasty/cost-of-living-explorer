@@ -28,8 +28,8 @@
       <button
         type="button"
         class="btn btn-sm"
-        [class.btn-dark]="period() === 'monthly'"
-        [class.btn-outline-dark]="period() !== 'monthly'"
+        [class.btn-primary]="period() === 'monthly'"
+        [class.btn-outline-primary]="period() !== 'monthly'"
         (click)="setPeriod('monthly')"
       >
         Monthly
@@ -37,8 +37,8 @@
       <button
         type="button"
         class="btn btn-sm"
-        [class.btn-dark]="period() === 'yearly'"
-        [class.btn-outline-dark]="period() !== 'yearly'"
+        [class.btn-primary]="period() === 'yearly'"
+        [class.btn-outline-primary]="period() !== 'yearly'"
         (click)="setPeriod('yearly')"
       >
         Yearly

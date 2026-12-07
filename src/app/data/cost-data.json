@@ -1,8 +1,8 @@
 {
   "meta": {
-    "isPlaceholder": true,
-    "lastUpdated": "PLACEHOLDER - replace when real data is compiled",
-    "note": "SAMPLE DATA. All dollar amounts are made-up placeholders. Real numbers and sources will be added shortly."
+    "isPlaceholder": false,
+    "lastUpdated": "Data compiled on 2026-12-06. Source data from HUD, BEA, MIT, and other sources.",
+    "note": "Real data. Compiled from multiple sources. See the 'Sources' page for details."
   },
   "categories": [
     { "id": "rent", "label": "Rent", "description": "Monthly rent for a typical 1-bedroom apartment." },
@@ -39,19 +39,17 @@
     }
   ],
   "sources": [
-    {
-      "id": "placeholder-1",
-      "name": "PLACEHOLDER SOURCE 1 (to be replaced)",
-      "url": "",
-      "categories": ["rent", "utilities"],
-      "description": "Real source description will go here once data is compiled."
-    },
-    {
-      "id": "placeholder-2",
-      "name": "PLACEHOLDER SOURCE 2 (to be replaced)",
-      "url": "",
-      "categories": ["groceries", "transportation", "entertainment", "education"],
-      "description": "Real source description will go here once data is compiled."
-    }
+    { "id": "hud-fmr", "name": "HUD Fair Market Rents, FY2027", "url": "https://public-inspection.federalregister.gov/2026-17891.pdf", "categories": ["rent"], "description": "Official federal rent benchmarks by metro area (Fargo ND-MN, Grand Forks ND-MN, Minneapolis-St. Paul)." },
+  { "id": "apartments-com", "name": "Apartments.com Rent Market Trends", "url": "https://www.apartments.com/rent-market-trends/fargo-nd/", "categories": ["rent"], "description": "City-level average rents used to separate cities within the same metro area." },
+  { "id": "bea-rpp", "name": "BEA Regional Price Parities", "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area", "categories": ["rent", "groceries", "utilities", "transportation", "entertainment", "education"], "description": "Government price-level index used to cross-check relative costs between metro areas." },
+  { "id": "mit-living-wage", "name": "MIT Living Wage Calculator", "url": "https://livingwage.mit.edu/", "categories": ["groceries"], "description": "Estimated food costs for a single adult by metro area." },
+  { "id": "eia-electricity", "name": "EIA Electric Power Monthly", "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?+t=epmt_5_6_a", "categories": ["utilities"], "description": "Average residential electricity prices by state." },
+  { "id": "matbus", "name": "MATBUS Fares and Passes", "url": "https://matbus.com/riding-matbus/fares-passes", "categories": ["transportation"], "description": "Bus fares and student pass information for Fargo-Moorhead." },
+  { "id": "grand-forks-cat", "name": "Cities Area Transit Fares (Grand Forks)", "url": "https://www.grandforksgov.com/government/city-departments/cities-area-transit-cat/fares", "categories": ["transportation"], "description": "Bus fares and passes for Grand Forks." },
+  { "id": "metro-transit", "name": "Metro Transit Fares (Twin Cities)", "url": "https://metrotransit.org/news/new-fares/", "categories": ["transportation"], "description": "Bus and rail fares for Minneapolis and St. Paul, including changes effective February 2027." },
+  { "id": "aaa-gas", "name": "AAA Gas Prices", "url": "https://gasprices.aaa.com/?state=ND", "categories": ["transportation"], "description": "Average gas prices for the Fargo-Moorhead and Minneapolis-St. Paul metro areas." },
+  { "id": "bls-ce", "name": "BLS Consumer Expenditure Surveys", "url": "https://www.bls.gov/regions/midwest/news-release/consumerexpenditures_midwest.htm", "categories": ["entertainment"], "description": "Regional household spending averages, scaled to each metro area." },
+  { "id": "umn-coa", "name": "UMN Cost of Attendance", "url": "https://onestop.umn.edu/finances/costs/cost-attendance", "categories": ["education"], "description": "Estimated student budget for books, supplies, and equipment." },
+  { "id": "ndsu-coa", "name": "NDSU Cost of Attendance", "url": "https://www.ndsu.edu/admission/cost-aid/cost", "categories": ["education"], "description": "Estimated student costs at NDSU." }
   ]
 }

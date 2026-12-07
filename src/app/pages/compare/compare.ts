@@ -112,12 +112,18 @@ export class Compare {
         {
           label: cityA ? `${cityA.name}, ${cityA.state}` : 'City A',
           data: rows.map((row) => row.costA),
-          backgroundColor: '#0d6efd',
+          backgroundColor: '#405747',
+          borderColor: '#405747',
+          borderRadius: 6,
+          borderSkipped: false,
         },
         {
           label: cityB ? `${cityB.name}, ${cityB.state}` : 'City B',
           data: rows.map((row) => row.costB),
-          backgroundColor: '#fd7e14',
+          backgroundColor: '#c28b59',
+          borderColor: '#c28b59',
+          borderRadius: 6,
+          borderSkipped: false,
         },
       ],
     };
@@ -128,18 +134,21 @@ export class Compare {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'bottom' },
+      legend: { position: 'bottom', labels: { color: '#687367', usePointStyle: true, padding: 20, font: { family: 'DM Sans', size: 12 } } },
       tooltip: {
+        backgroundColor: '#304638', titleColor: '#fffdf8', bodyColor: '#fffdf8', padding: 12, cornerRadius: 8,
         callbacks: {
           label: (context) => `${context.dataset.label}: $${context.parsed.y}`,
         },
       },
     },
     scales: {
+      x: { grid: { display: false }, ticks: { color: '#687367' } },
       y: {
         beginAtZero: true,
-        title: { display: true, text: 'Dollars per month' },
-        ticks: { callback: (value) => `$${value}` },
+        title: { display: true, text: 'Dollars per month', color: '#687367' },
+        grid: { color: '#e8e2d7' },
+        ticks: { color: '#7b8077', callback: (value) => `$${value}` },
       },
     },
   };
