@@ -1,22 +1,75 @@
-<div class="page-heading mb-4"><p class="eyebrow mb-1">TRANSPARENCY</p><h1 class="h3 mb-1">Data Sources</h1><p class="text-muted mb-0">Explore where the estimates come from and how the data is maintained.</p></div>
+<div class="page-heading mb-4">
+  <p class="eyebrow mb-1">TRANSPARENCY</p>
+  <h1 class="h3 mb-1">Data Sources</h1>
+  <p class="text-muted mb-0">
+    Explore where the estimates come from and how the data is maintained.
+  </p>
+</div>
 
 <div class="row g-4">
-  <!-- Left column: how the data was collected and its current status -->
+  <!-- Left column: methods, limits, and data status -->
   <div class="col-lg-5">
     <div class="card shadow-sm mb-4">
       <div class="card-body">
         <h3 class="h5 card-title">How We Collect Data</h3>
-
-        <!-- PLACEHOLDER TEXT: replace with the real methodology once data is compiled -->
         <p>
-          Each city's figures are estimates of what a single student would spend in one month.
-          Amounts are gathered from public sources, listed on this page, and converted to a monthly
-          dollar value per category.
+          Every figure is a monthly estimate in 2026 U.S. dollars for one student who lives alone in
+          a one-bedroom apartment and owns a car. Each category uses a single source for all six
+          cities, so the cities can be compared fairly.
         </p>
-        <p class="mb-0 text-muted small">
-          Placeholder description. The final version will explain how each figure was chosen, such
-          as which apartment type was used for rent and which year the data is from.
-        </p>
+        <ul class="small ps-3 mb-0">
+          <li class="mb-2">
+            <strong>Rent:</strong> average one-bedroom rent from each city's Apartments.com rental
+            market trends page.
+          </li>
+          <li class="mb-2">
+            <strong>Groceries:</strong> MIT Living Wage Calculator's yearly food cost for a single
+            adult in each metro area, divided by 12.
+          </li>
+          <li class="mb-2">
+            <strong>Utilities:</strong> typical apartment electricity use (about 508 kWh per month,
+            from the EIA) multiplied by each state's average residential electricity price, plus
+            MIT's internet and mobile cost.
+          </li>
+          <li class="mb-2">
+            <strong>Transportation:</strong> MIT's yearly transportation cost for a single adult in
+            each metro area, divided by 12.
+          </li>
+          <li class="mb-2">
+            <strong>Entertainment:</strong> the BLS national average for households under 25,
+            adjusted for each metro's price level using BEA Regional Price Parities.
+          </li>
+          <li>
+            <strong>Education:</strong> the yearly books and supplies budget published by a local
+            university (NDSU, MSUM, UND, or the University of Minnesota), divided by 12.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h3 class="h5 card-title">Limitations</h3>
+        <ul class="small ps-3 mb-0">
+          <li class="mb-2">
+            Fargo, Moorhead, and West Fargo share one metro area in several sources, as do
+            Minneapolis and St. Paul, so their groceries and transportation figures match.
+          </li>
+          <li class="mb-2">
+            Rent comes from listing sites and reflects advertised prices. Update dates vary by city.
+          </li>
+          <li class="mb-2">
+            Entertainment is an estimate based on a national figure, adjusted for local prices.
+          </li>
+          <li class="mb-2">
+            Transportation assumes car ownership. Students who use public transit may spend much
+            less.
+          </li>
+          <li>
+            Tuition, health care, taxes, clothing, and any heating or water costs not covered by
+            rent are not included.
+          </li>
+        </ul>
       </div>
     </div>
 
@@ -25,11 +78,11 @@
         <h3 class="h5 card-title">Data Status</h3>
         <ul class="list-unstyled mb-0">
           <li class="mb-2">
-            <span class="text-muted">Status: </span>
+            <span class="text-muted">Status:</span>
             @if (data.meta().isPlaceholder) {
               <span class="badge text-bg-warning">Sample data</span>
             } @else {
-              <span class="badge text-bg-success">Verified data</span>
+              <span class="badge text-bg-primary">Estimates from public sources</span>
             }
           </li>
           <li class="mb-2">
@@ -64,18 +117,24 @@
               }
             </div>
 
-            <!-- Link is only shown once a real URL has been added to the JSON -->
+            <!-- Link is only shown when a URL exists in the JSON -->
             @if (source.url) {
               <a class="small" [href]="source.url" target="_blank" rel="noopener noreferrer">
                 Visit source
               </a>
-            } @else {
-              <span class="small text-muted">No link yet</span>
             }
           </div>
         } @empty {
           <p class="text-muted mb-0">No sources have been added yet.</p>
         }
+
+        <!-- Citation required by the MIT Living Wage Calculator's terms of use -->
+        <p class="small text-muted border-top pt-3 mb-0">
+          Living wage data sourced from the Living Wage Institute via
+          https://livingwage.mit.edu/metros/22020 (Fargo), https://livingwage.mit.edu/metros/24220
+          (Grand Forks), and https://livingwage.mit.edu/metros/33460 (Minneapolis-St.
+          Paul-Bloomington), accessed December 2026.
+        </p>
       </div>
     </div>
   </div>

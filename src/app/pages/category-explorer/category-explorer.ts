@@ -119,7 +119,11 @@ export class CategoryExplorer {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#304638', titleColor: '#fffdf8', bodyColor: '#fffdf8', padding: 12, cornerRadius: 8,
+        backgroundColor: '#304638',
+        titleColor: '#fffdf8',
+        bodyColor: '#fffdf8',
+        padding: 12,
+        cornerRadius: 8,
         callbacks: {
           label: (context) => `$${context.parsed.x}`,
         },
@@ -130,7 +134,8 @@ export class CategoryExplorer {
       x: {
         beginAtZero: true,
         title: {
-          display: true, color: '#687367',
+          display: true,
+          color: '#687367',
           text: this.period() === 'yearly' ? 'Dollars per year' : 'Dollars per month',
         },
         grid: { color: '#e8e2d7' },

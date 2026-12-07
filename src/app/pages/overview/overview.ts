@@ -70,10 +70,22 @@ export class Overview {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'bottom', labels: { color: '#687367', usePointStyle: true, padding: 20, font: { family: 'DM Sans', size: 12 } } },
-      
+      legend: {
+        position: 'bottom',
+        labels: {
+          color: '#687367',
+          usePointStyle: true,
+          padding: 20,
+          font: { family: 'DM Sans', size: 12 },
+        },
+      },
+
       tooltip: {
-        backgroundColor: '#304638', titleColor: '#fffdf8', bodyColor: '#fffdf8', padding: 12, cornerRadius: 8,
+        backgroundColor: '#304638',
+        titleColor: '#fffdf8',
+        bodyColor: '#fffdf8',
+        padding: 12,
+        cornerRadius: 8,
         callbacks: {
           label: (context) => `${context.dataset.label}: $${context.parsed.y}`,
         },

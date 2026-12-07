@@ -1,55 +1,61 @@
 {
   "meta": {
     "isPlaceholder": false,
-    "lastUpdated": "Data compiled on 2026-12-06. Source data from HUD, BEA, MIT, and other sources.",
-    "note": "Real data. Compiled from multiple sources. See the 'Sources' page for details."
+    "lastUpdated": "December 2026",
+    "note": "Estimates for a single student living alone in a one-bedroom apartment and owning a car. Monthly amounts in 2026 US dollars. See the Data Sources page for methods and limitations."
   },
   "categories": [
-    { "id": "rent", "label": "Rent", "description": "Monthly rent for a typical 1-bedroom apartment." },
-    { "id": "groceries", "label": "Groceries", "description": "Monthly food cost for one person cooking at home." },
-    { "id": "utilities", "label": "Utilities", "description": "Electricity, internet, water, and heating." },
-    { "id": "transportation", "label": "Transportation", "description": "Gas, parking, or bus passes." },
-    { "id": "entertainment", "label": "Entertainment", "description": "Dining out, movies, and activities." },
-    { "id": "education", "label": "Education", "description": "Books, supplies, and school-related costs." }
+    { "id": "rent", "label": "Rent", "description": "Average monthly rent for a one-bedroom apartment." },
+    { "id": "groceries", "label": "Groceries", "description": "Estimated monthly food cost for one adult." },
+    { "id": "utilities", "label": "Utilities", "description": "Electricity, internet, and mobile phone service." },
+    { "id": "transportation", "label": "Transportation", "description": "Estimated monthly cost of personal vehicle ownership and operation, including fuel, insurance, maintenance, registration, and parking. Excludes vehicle loan payments." },
+    { "id": "entertainment", "label": "Entertainment", "description": "Events, hobbies, media, and other recreation." },
+    { "id": "education", "label": "Education", "description": "Monthly share of the yearly budget for books and school supplies." }
   ],
   "cities": [
-    {
-      "id": "fargo", "name": "Fargo", "state": "ND",
-      "costs": { "rent": 950, "groceries": 350, "utilities": 150, "transportation": 180, "entertainment": 120, "education": 100 }
-    },
-    {
-      "id": "moorhead", "name": "Moorhead", "state": "MN",
-      "costs": { "rent": 900, "groceries": 340, "utilities": 160, "transportation": 175, "entertainment": 110, "education": 100 }
-    },
-    {
-      "id": "west-fargo", "name": "West Fargo", "state": "ND",
-      "costs": { "rent": 1000, "groceries": 345, "utilities": 155, "transportation": 190, "entertainment": 105, "education": 100 }
-    },
-    {
-      "id": "grand-forks", "name": "Grand Forks", "state": "ND",
-      "costs": { "rent": 850, "groceries": 335, "utilities": 145, "transportation": 170, "entertainment": 100, "education": 95 }
-    },
-    {
-      "id": "minneapolis", "name": "Minneapolis", "state": "MN",
-      "costs": { "rent": 1300, "groceries": 400, "utilities": 170, "transportation": 220, "entertainment": 180, "education": 110 }
-    },
-    {
-      "id": "st-paul", "name": "St. Paul", "state": "MN",
-      "costs": { "rent": 1200, "groceries": 390, "utilities": 165, "transportation": 210, "entertainment": 160, "education": 110 }
-    }
+    { "id": "fargo", "name": "Fargo", "state": "ND",
+      "costs": { "rent": 936, "groceries": 366, "utilities": 174, "transportation": 325, "entertainment": 139, "education": 71 } },
+    { "id": "moorhead", "name": "Moorhead", "state": "MN",
+      "costs": { "rent": 857, "groceries": 366, "utilities": 193, "transportation": 325, "entertainment": 139, "education": 83 } },
+    { "id": "west-fargo", "name": "West Fargo", "state": "ND",
+      "costs": { "rent": 965, "groceries": 366, "utilities": 174, "transportation": 335, "entertainment": 139, "education": 71 } },
+    { "id": "grand-forks", "name": "Grand Forks", "state": "ND",
+      "costs": { "rent": 989, "groceries": 344, "utilities": 177, "transportation": 320, "entertainment": 133, "education": 67 } },
+    { "id": "minneapolis", "name": "Minneapolis", "state": "MN",
+      "costs": { "rent": 1387, "groceries": 409, "utilities": 217, "transportation": 390, "entertainment": 160, "education": 83 } },
+    { "id": "st-paul", "name": "St. Paul", "state": "MN",
+      "costs": { "rent": 1268, "groceries": 409, "utilities": 217, "transportation": 380, "entertainment": 160, "education": 83 } }
   ],
   "sources": [
-    { "id": "hud-fmr", "name": "HUD Fair Market Rents, FY2027", "url": "https://public-inspection.federalregister.gov/2026-17891.pdf", "categories": ["rent"], "description": "Official federal rent benchmarks by metro area (Fargo ND-MN, Grand Forks ND-MN, Minneapolis-St. Paul)." },
-  { "id": "apartments-com", "name": "Apartments.com Rent Market Trends", "url": "https://www.apartments.com/rent-market-trends/fargo-nd/", "categories": ["rent"], "description": "City-level average rents used to separate cities within the same metro area." },
-  { "id": "bea-rpp", "name": "BEA Regional Price Parities", "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area", "categories": ["rent", "groceries", "utilities", "transportation", "entertainment", "education"], "description": "Government price-level index used to cross-check relative costs between metro areas." },
-  { "id": "mit-living-wage", "name": "MIT Living Wage Calculator", "url": "https://livingwage.mit.edu/", "categories": ["groceries"], "description": "Estimated food costs for a single adult by metro area." },
-  { "id": "eia-electricity", "name": "EIA Electric Power Monthly", "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?+t=epmt_5_6_a", "categories": ["utilities"], "description": "Average residential electricity prices by state." },
-  { "id": "matbus", "name": "MATBUS Fares and Passes", "url": "https://matbus.com/riding-matbus/fares-passes", "categories": ["transportation"], "description": "Bus fares and student pass information for Fargo-Moorhead." },
-  { "id": "grand-forks-cat", "name": "Cities Area Transit Fares (Grand Forks)", "url": "https://www.grandforksgov.com/government/city-departments/cities-area-transit-cat/fares", "categories": ["transportation"], "description": "Bus fares and passes for Grand Forks." },
-  { "id": "metro-transit", "name": "Metro Transit Fares (Twin Cities)", "url": "https://metrotransit.org/news/new-fares/", "categories": ["transportation"], "description": "Bus and rail fares for Minneapolis and St. Paul, including changes effective February 2027." },
-  { "id": "aaa-gas", "name": "AAA Gas Prices", "url": "https://gasprices.aaa.com/?state=ND", "categories": ["transportation"], "description": "Average gas prices for the Fargo-Moorhead and Minneapolis-St. Paul metro areas." },
-  { "id": "bls-ce", "name": "BLS Consumer Expenditure Surveys", "url": "https://www.bls.gov/regions/midwest/news-release/consumerexpenditures_midwest.htm", "categories": ["entertainment"], "description": "Regional household spending averages, scaled to each metro area." },
-  { "id": "umn-coa", "name": "UMN Cost of Attendance", "url": "https://onestop.umn.edu/finances/costs/cost-attendance", "categories": ["education"], "description": "Estimated student budget for books, supplies, and equipment." },
-  { "id": "ndsu-coa", "name": "NDSU Cost of Attendance", "url": "https://www.ndsu.edu/admission/cost-aid/cost", "categories": ["education"], "description": "Estimated student costs at NDSU." }
+    { "id": "apartments-com", "name": "Apartments.com Rental Market Trends", "url": "https://www.apartments.com/rent-market-trends/fargo-nd/",
+      "categories": ["rent"],
+      "description": "Average one-bedroom rent from each city's own rental market trends page (the link shows Fargo; the other five cities use the same page format)." },
+    { "id": "mit-living-wage", "name": "MIT Living Wage Calculator", "url": "https://livingwage.mit.edu/metros/22020",
+      "categories": ["groceries", "utilities", "transportation"],
+      "description": "Annual food, transportation, and internet and mobile costs for a single adult in the Fargo, Grand Forks, and Minneapolis-St. Paul metro areas, divided by 12." },
+    { "id": "eia-electricity-price", "name": "EIA Electric Power Monthly, Table 5.6.B", "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?+t=epmt_5_6_b",
+      "categories": ["utilities"],
+      "description": "Year-to-date average residential electricity prices for North Dakota and Minnesota." },
+    { "id": "eia-recs", "name": "EIA Residential Energy Consumption Survey 2020", "url": "https://www.eia.gov/consumption/residential/data/2020/c&e/pdf/ce2.1.pdf",
+      "categories": ["utilities"],
+      "description": "Typical electricity use of an apartment in a building with five or more units (about 508 kWh per month)." },
+    { "id": "bls-ce", "name": "BLS Consumer Expenditure Survey (via FRED)", "url": "https://fred.stlouisfed.org/series/CXUENTRTAINLB0402M",
+      "categories": ["entertainment"],
+      "description": "National average annual entertainment spending for households with a reference person under 25 ($1,835 in 2024)." },
+    { "id": "bea-rpp", "name": "BEA Regional Price Parities", "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+      "categories": ["entertainment"],
+      "description": "Metro price levels used to adjust the national entertainment figure for each area." },
+    { "id": "ndsu-coa", "name": "NDSU Cost of Attendance (College Board BigFuture)", "url": "https://bigfuture.collegeboard.org/colleges/north-dakota-state-university/tuition-and-costs",
+      "categories": ["education"],
+      "description": "Estimated yearly books and supplies budget ($850), used for Fargo and West Fargo." },
+    { "id": "msum-coa", "name": "Minnesota State Moorhead Cost of Attendance", "url": "https://www.mnstate.edu/costs/undergraduate/",
+      "categories": ["education"],
+      "description": "Estimated yearly books, course materials, and supplies budget ($1,000), used for Moorhead." },
+    { "id": "und-coa", "name": "UND Cost of Attendance Details", "url": "https://und.edu/admissions/cost-and-aid/cost-details.html",
+      "categories": ["education"],
+      "description": "Estimated yearly undergraduate books and supplies budget ($800), used for Grand Forks." },
+    { "id": "umn-coa", "name": "University of Minnesota Cost of Attendance", "url": "https://onestop.umn.edu/finances/costs/cost-attendance",
+      "categories": ["education"],
+      "description": "Estimated yearly books, course materials, and supplies budget ($1,000), used for Minneapolis and St. Paul." }
   ]
 }
